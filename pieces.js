@@ -65,7 +65,9 @@ boutonFiltrer.addEventListener("click", function () {
   genererPieces(piecesFiltrees);
 });
 
+//Correction Exercice
 const boutonDecroissant = document.querySelector(".btn-decroissant");
+
 boutonDecroissant.addEventListener("click", function () {
   const piecesOrdonnees = Array.from(pieces);
   piecesOrdonnees.sort(function (a, b) {
@@ -76,6 +78,7 @@ boutonDecroissant.addEventListener("click", function () {
 });
 
 const boutonNoDescription = document.querySelector(".btn-nodesc");
+
 boutonNoDescription.addEventListener("click", function () {
   const piecesFiltrees = pieces.filter(function (piece) {
     return piece.description;
@@ -90,7 +93,11 @@ for (let i = pieces.length - 1; i >= 0; i--) {
     noms.splice(i, 1);
   }
 }
+console.log(noms);
+//Création de l'en-tête
 
+/*const pElement = document.createElement("p");
+pElement.innerText = "Pièces abordables";
 //Création de la liste
 const abordablesElements = document.createElement("ul");
 //Ajout de chaque nom à la liste
@@ -103,7 +110,7 @@ for (let i = 0; i < noms.length; i++) {
 document
   .querySelector(".abordables")
   .appendChild(pElement)
-  .appendChild(abordablesElements);
+  .appendChild(abordablesElements);*/
 
 //Code Exercice
 const nomsDisponibles = pieces.map((piece) => piece.nom);
