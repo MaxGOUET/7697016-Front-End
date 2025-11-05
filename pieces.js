@@ -2,9 +2,13 @@
 const reponse = await fetch("pieces-autos.json");
 const pieces = await reponse.json();
 
-// on cree les balises pour afficher les elements
 for (let i = 0; i < pieces.length; i++) {
   const article = pieces[i];
+  // Récupération de l'élément du DOM qui accueillera les fiches
+  const sectionFiches = document.querySelector(".fiches");
+  // Création d’une balise dédiée à une pièce automobile
+  const pieceElement = document.createElement("article");
+  // Création des balises
   const imageElement = document.createElement("img");
   imageElement.src = article.image;
   const nomElement = document.createElement("h2");
@@ -18,17 +22,54 @@ for (let i = 0; i < pieces.length; i++) {
   const descriptionElement = document.createElement("p");
   descriptionElement.innerText =
     article.description ?? "Pas de description pour le moment.";
-  const disponibiliteElement = document.createElement("p");
-  disponibiliteElement.innerText = article.disponibilite
+  const stockElement = document.createElement("p");
+  stockElement.innerText = article.disponibilite
     ? "En stock"
     : "Rupture de stock";
 
-  // on recupère la div class = fiches et on attribue une position dans le DOM aux elements créés
-  const sectionFiche = document.querySelector(".fiches");
-  sectionFiche.appendChild(imageElement);
-  sectionFiche.appendChild(nomElement);
-  sectionFiche.appendChild(prixElement);
-  sectionFiche.appendChild(categorieElement);
-  sectionFiche.appendChild(descriptionElement);
-  sectionFiche.appendChild(disponibiliteElement);
+  // On rattache la balise article a la section Fiches
+  sectionFiches.appendChild(pieceElement);
+  // On rattache l’image à pieceElement (la balise article)
+  pieceElement.appendChild(imageElement);
+  pieceElement.appendChild(nomElement);
+  pieceElement.appendChild(prixElement);
+  pieceElement.appendChild(categorieElement);
+  //Ajout des éléments au DOM pour l'exercice
+  pieceElement.appendChild(descriptionElement);
+  pieceElement.appendChild(stockElement);
 }
+
+// ajout des fonctionnalités de triage et de filtrage
+const boutonTrier = document.querySelector(".btn-trier");
+boutonTrier.addEventListener("click", function () {
+  const piecesOrdonnees = Array.from(pieces);
+  pieces.sort(function (a, b) {
+    return a.prix - b.prix;
+  });
+  console.log(pieces);
+});
+
+const boutonFiltrer = document.querySelector(".btn-filtrer");
+boutonFiltrer.addEventListener("click", function () {
+  const piecesFiltrees = pieces.filter(function (piece) {
+    return piece.prix <= 35;
+  });
+  console.log(piecesFiltrees);
+});
+
+const boutonDescription = document.querySelector(".btn-description");
+boutonDescription.addEventListener("click", function () {
+  const piecesFiltrees = pieces.filter(function (piece) {
+    return piece.description;
+  });
+  console.log(piecesFiltrees);
+});
+
+const boutonDecroissant = document.querySelector(".btn-trier-decroissant");
+boutonDecroissant.addEventListener("click", function () {
+  const piecesOrdonnees = Array.from(pieces);
+  pieces.sort(function (a, b) {
+    return b.prix - a.prix;
+  });
+  console.log(piecesOrdonnees);
+});
